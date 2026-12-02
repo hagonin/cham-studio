@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { sectionInView } from '@/lib/sections';
 
 /**
  * Le comportement de la barre, sans rien rendre : `SectionNav` reste serveur.
@@ -13,6 +14,12 @@ import { useEffect } from 'react';
  * 2. Le menu sous 800px : Échap referme et rend le focus au bouton, tout clic sur
  *    un lien de la barre referme, et élargir la fenêtre au-delà de 800px referme
  *    aussi.
+ *
+ * 3. Le changement de langue : juste avant que le lien `a[hreflang]` ne navigue
+ *    (barre ou panneau), on lui pose l'ancre de la section lue (`sectionInView`).
+ *    Chaque langue a son layout racine, donc c'est un rechargement complet qui
+ *    repartirait en haut de page et rejouerait le rideau (`loaderWillPlay` le saute
+ *    quand l'URL porte une ancre). Sans JavaScript, le lien mène à la racine.
  *
  * Le menu est un `<details>` : il s'ouvre, se ferme et change de libellé SANS ce
  * composant, qui n'ajoute que les trois fermetures ci-dessus. Sans JavaScript, ou
@@ -34,7 +41,29 @@ export function NavMotion() {
       menu.open = false;
     };
     const onClick = (event: MouseEvent) => {
-      if ((event.target as Element | null)?.closest('a')) close();
+      const link = (event.target as Element | null)?.closest('a');
+      if (!link) return;
+      close();
+      if (link.hasAttribute('hreflang')) {
+        // Un `<a>` simple : poser `hash` ici suffit, la navigation par défaut
+        // suit. Le haut du `<section>` (celui de `#work`, dont le titre suit la
+        // galerie) plutôt que du titre ; la scène tactile n'est pas un repère
+        // (elle est épinglée et longue), elle retombe sur `top`.
+        const headings = [
+          ...document.querySelectorAll<HTMLElement>('h2[id$="-title"]'),
+        ].flatMap((heading) =>
+          heading.id === 'touch-philosophy-title'
+            ? []
+            : [
+                {
+                  id: heading.id === 'work-title' ? 'work' : heading.id,
+                  top: (heading.closest('section') ?? heading).getBoundingClientRect()
+                    .top,
+                },
+              ],
+        );
+        link.hash = sectionInView(headings, innerHeight);
+      }
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape' || !menu.open) return;

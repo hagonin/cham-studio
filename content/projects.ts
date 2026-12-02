@@ -137,8 +137,8 @@ const realProjects: Project[] = [
     },
     title: { fr: 'Airsen', en: 'Airsen' },
     role: {
-      fr: 'UX / APPLICATION WEB',
-      en: 'UX / WEB APPLICATION',
+      fr: 'UX / DÉVELOPPEMENT FULLSTACK',
+      en: 'UX / FULLSTACK DEVELOPMENT',
     },
     summary: {
       fr: 'Une application web explorée par l’expérience utilisateur, le design d’interface et le souci du détail.',
@@ -161,12 +161,12 @@ const realProjects: Project[] = [
     ],
     caseStudy: {
       problem: {
-        fr: 'Airsen est le projet fil rouge de ma formation CDA chez Diginamic, réalisé en équipe de trois. Les informations sur la qualité de l’air sont éparpillées entre trois API. Airsen les trie et les rassemble dans une seule application, avec une carte interactive de plus de 35\u202f000 communes, des alertes personnalisables et un forum communautaire.',
-        en: 'Airsen is the capstone project of my CDA (application developer) training at Diginamic, built in a team of three. Air-quality data is spread across three different APIs. Airsen filters it, keeps what’s useful and puts it in one app: an interactive map of 35,000+ French municipalities, alerts you can customize, and a community forum.',
+        fr: 'Airsen est une application web développée en équipe de trois, toujours en cours de développement. Les informations sur la qualité de l’air sont éparpillées entre trois API. Airsen les trie et les rassemble dans une seule application, avec une carte interactive de plus de 35\u202f000 communes, des alertes personnalisables et un forum communautaire.',
+        en: 'Airsen is a web application built by a team of three, still in development. Air-quality data is spread across three different APIs. Airsen filters it, keeps what’s useful and puts it in one app: an interactive map of 35,000+ French municipalities, alerts you can customize, and a community forum.',
       },
       contribution: {
-        fr: 'J’ai réalisé les wireframes avec Lovable et organisé le travail de l’équipe dans GitHub Projects.',
-        en: 'I made the wireframes with Lovable and organized the team’s work in GitHub Projects.',
+        fr: 'J’ai réalisé les wireframes avec Lovable et organisé le travail de l’équipe dans GitHub Projects. J’ai aussi développé une grande partie de l’application, de l’interface au serveur\u202f: le tableau de bord d’administration, la carte, les favoris et l’export des données. J’ai écrit des tests pour ces fonctionnalités et travaillé sur la récupération des données de qualité de l’air.',
+        en: 'I made the wireframes with Lovable and organized the team’s work in GitHub Projects. I also developed a large part of the application, from the interface to the server: the admin dashboard, the map, favorites and data export. I wrote tests for these features and worked on retrieving the air-quality data.',
       },
       approach: {
         fr: 'Le défi UX était de rendre lisible une information très dense, sur des écrans concrets. Les wireframes, puis Figma avec un design system, ont aidé l’équipe à cerner le périmètre avant d’écrire du code.',

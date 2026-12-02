@@ -293,21 +293,33 @@
 }
 
 /* Le détail se déplie : `0fr` → `1fr` sur la hauteur de la ligne de grille, le
-   conteneur intérieur à `min-height: 0; overflow: hidden`. Seulement une fois la
-   section améliorée : sans JavaScript, les trois fiches restent dépliées. */
-.enhanced .details {
+   conteneur intérieur à `min-height: 0; overflow: hidden`. Sans JavaScript, les
+   trois fiches restent dépliées.
+
+   Le repli est posé par `html[data-js]` (script inline du layout, avant la
+   première peinture) et NON par `.enhanced`, qui n'arrive qu'après l'hydratation :
+   le navigateur applique l'ancre (`/fr/#services-title`) sur le HTML servi, fiches
+   dépliées ; les replier ensuite raccourcit la page de plusieurs milliers de
+   pixels au-dessus de la cible, le défilement est écrêté et la page finit tout en
+   bas. Avec le repli posé d'emblée, la hauteur ne bouge plus après l'ancre. */
+html[data-js] .details {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
-.enhanced .details.open {
+html[data-js] .details.open {
   grid-template-rows: 1fr;
 }
 
-.enhanced .detailsInner {
+html[data-js] .detailsInner {
   min-height: 0;
   overflow: hidden;
+}
+
+/* La transition, elle, n'existe qu'une fois la section améliorée : le repli
+   initial ne s'anime pas. */
+.enhanced .details {
+  transition: grid-template-rows 0.7s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .enhanced .detail {

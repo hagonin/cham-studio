@@ -21,6 +21,12 @@ import styles from './SectionNav.module.css';
  * aussi du CSS : `NavMotion` n'ajoute que Échap, la fermeture au clic sur un
  * lien et à l'élargissement de la fenêtre.
  *
+ * Le lien de langue est un `<a>` et non un `<Link>` : chaque langue a son propre
+ * layout racine (`<html lang>`), donc le changement est un rechargement complet
+ * que le routeur ne fait que déléguer au navigateur. Un `<a>` laisse `NavMotion`
+ * poser l'ancre de la section lue juste avant la navigation ; sans JavaScript, il
+ * mène à la racine de l'autre langue.
+ *
  * Deux écarts, et seulement ces deux-là. Le dessin n'a pas de sélecteur de
  * langue ; le site existe en deux langues, il reste donc dans la barre (et dans
  * le menu sous 800px, faute de place). Et la barre passe SOUS le loader, dont
@@ -53,9 +59,9 @@ function Locales({ locale, className }: { locale: Locale; className: string }) {
           <span key={code}>
             {index > 0 ? <span aria-hidden="true"> / </span> : null}
             {published && !current ? (
-              <Link href={localeHref(code)} hrefLang={code} lang={code}>
+              <a href={localeHref(code)} hrefLang={code} lang={code}>
                 {code.toUpperCase()}
-              </Link>
+              </a>
             ) : (
               <span
                 className={current ? styles.current : styles.inert}

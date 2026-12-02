@@ -52,3 +52,28 @@ export function sectionHref(key: SectionKey): string {
 export const MOUNTED_SECTIONS: readonly SectionKey[] = SECTION_KEYS.filter(
   (key) => key !== 'work' || workSectionIsReady(),
 );
+
+/** La ligne de lecture : la part de la hauteur de fenêtre sous laquelle on lit. */
+const READING_LINE = 0.4;
+
+/**
+ * La section que la personne est en train de lire, pour la retrouver après un
+ * changement de langue : le dernier repère dont le haut (`getBoundingClientRect().top`)
+ * est passé au-dessus de la ligne de lecture. Au-dessus de la première section
+ * (le hero, la scène tactile), on renvoie `top` : l'`id` du `<body>`, qui garde la
+ * page en haut tout en donnant une ancre à l'URL — sans ancre, le rideau
+ * d'ouverture (`loaderWillPlay`) rejouerait ses quatre secondes.
+ *
+ * Fonction pure, sans DOM, pour se tester sous Node. `NavMotion` fournit les repères.
+ */
+export function sectionInView(
+  headings: readonly { id: string; top: number }[],
+  viewportHeight: number,
+): string {
+  const line = viewportHeight * READING_LINE;
+  let found: { id: string; top: number } | undefined;
+  for (const heading of headings) {
+    if (heading.top <= line && (!found || heading.top >= found.top)) found = heading;
+  }
+  return found?.id ?? 'top';
+}

@@ -63,11 +63,11 @@ export const photos: { lead: AboutPhoto; pair: readonly [AboutPhoto, AboutPhoto]
       },
     },
     {
-      src: '/about/in-context.webp',
-      position: '70% 8%',
+      src: '/about/devices.webp',
+      position: '38% 25%',
       alt: {
-        fr: 'Dans un café, elle teste une application sur son téléphone',
-        en: 'In a café, testing an app on her phone',
+        fr: 'Près d’une fenêtre, elle consulte le site Chạm sur son téléphone, ordinateur ouvert à côté',
+        en: 'Near a window, she checks the Chạm site on her phone, with a laptop open beside her',
       },
     },
   ],

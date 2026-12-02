@@ -64,6 +64,13 @@ export default async function LocaleLayout({
         <Script id="loader-gate" strategy="beforeInteractive">
           {loaderGateScript()}
         </Script>
+        {/* Marque les visiteurs avec JavaScript avant la première peinture :
+            `WorkGallery.module.css` y accroche le repli des fiches, pour que
+            la page ne change plus de hauteur après l'ancre de l'URL. Sans
+            JavaScript, rien n'est posé et les fiches restent dépliées. */}
+        <Script id="js-flag" strategy="beforeInteractive">
+          {"document.documentElement.dataset.js='';"}
+        </Script>
         <a className="skip-link contact-link" href="#content">
           {dict.nav.skipToContent}
         </a>

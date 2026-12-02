@@ -120,7 +120,7 @@ export const fr = {
         design:
           'Avant d’écrire une ligne de code, je pars de vos utilisateurs\u202f: ce qu’ils cherchent, là où ils bloquent. Je pose le parcours, je le prototype dans Figma et je le structure en design system, pour que chaque écran reste cohérent. Une information dense devient lisible, une interface brute devient agréable à utiliser.',
         tooling:
-          'J’utilise des outils d’IA agentique au quotidien. Ils me font gagner du temps, du prototype au refactoring, et ce temps va là où vous le verrez\u202f: le parcours de vos utilisateurs, l’architecture, les finitions. Je relis chaque ligne, et j’en réponds.',
+          'J’utilise des outils d’IA agentique au quotidien. Ils me font gagner du temps, du prototype au refactoring, et ce temps va là où vous le verrez\u202f: le parcours de vos utilisateurs, l’architecture, les finitions. Je garde la main sur les choix techniques, je vérifie ce que produisent ces outils et je réponds de la qualité du code livré.',
       },
       invite: {
         eyebrow: ['LE PROCHAIN CHAPITRE', 'POURRAIT ÊTRE LE NÔTRE.'],
@@ -200,16 +200,16 @@ export const fr = {
       title: ['De la première idée', 'au dernier détail'],
       steps: [
         {
+          title: 'Faire évoluer un produit existant',
+          body: 'Votre produit tourne. Je m’adapte à votre code, vos tickets et revues, sans réécriture, mène chaque fonctionnalité de bout en bout, testée, et modernise l’interface sans coupure.',
+        },
+        {
           title: 'Lancer votre MVP',
-          body: 'Je cadre l’idée, je dessine les écrans clés, je développe le front, le back et l’API, puis je mets en ligne une première version testable.',
+          body: 'Vous avez une idée, pas encore de produit. Je la cadre avec vous, dessine les écrans clés, développe le front, le back et l’API, puis mets en ligne une première version à tester.',
         },
         {
           title: 'Créer votre site ou votre application web',
-          body: 'Un site vitrine, un site produit ou une application\u202f: interface responsive, développement front et back, bases du référencement (SEO).',
-        },
-        {
-          title: 'Faire évoluer un produit existant',
-          body: 'Refonte de l’interface, nouvelles fonctionnalités, tableaux de bord, intégrations d’API et tests automatisés sur une application déjà en ligne.',
+          body: 'Vous voulez un site vitrine, un site produit ou une application web. Je développe le front et le back, j’adapte l’interface à tous les écrans et je pose les bases du référencement.',
         },
       ],
       // Le bloc d'outils sous les disciplines. Les groupes et les outils sont

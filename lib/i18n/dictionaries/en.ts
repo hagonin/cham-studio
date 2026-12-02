@@ -97,7 +97,7 @@ export const en = {
         design:
           'Before writing any code, I start from your users: what they’re looking for, where they get stuck. I map the journey, prototype it in Figma and build it into a design system, so every screen stays consistent. Dense information becomes readable, and a raw interface becomes pleasant to use.',
         tooling:
-          'I use agentic AI tools every day. They save me time, from prototype to refactoring, and that time goes where you’ll see it: your users’ journey, the architecture, the finishing touches. I review every line, and I stand behind it.',
+          'I use agentic AI tools every day. They save me time, from prototype to refactoring, and that time goes where you’ll see it: your users’ journey, the architecture, the finishing touches. I keep control of the technical choices, I check what these tools produce, and I answer for the quality of the code I deliver.',
       },
       invite: {
         eyebrow: ['THE NEXT CHAPTER', 'COULD BE OURS.'],
@@ -158,16 +158,16 @@ export const en = {
       title: ['From first thought', 'to final detail'],
       steps: [
         {
+          title: 'Evolve an existing product',
+          body: 'Your product is live. I fit into your code, tickets and reviews with no rewrite, take each feature end to end, tested, and modernize the interface without downtime.',
+        },
+        {
           title: 'Launch your MVP',
-          body: 'I scope the idea, design the key screens, build the front end, the back end and the API, and put a first testable version online.',
+          body: 'You have an idea, not a product yet. I scope it with you, design the key screens, build the front end, the back end and the API, then put a first version online to test.',
         },
         {
           title: 'Build your website or web application',
-          body: 'A marketing site, a product site or an application: responsive interface, front-end and back-end development, SEO foundations.',
-        },
-        {
-          title: 'Evolve an existing product',
-          body: 'Interface redesign, new features, dashboards, API integrations and automated tests on an application that is already online.',
+          body: 'You want a marketing site, a product site or a web application. I build the front and back end, adapt the interface to every screen and lay the SEO groundwork.',
         },
       ],
       tools: { title: 'Tools' },
