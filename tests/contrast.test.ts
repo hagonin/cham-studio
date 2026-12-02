@@ -70,14 +70,17 @@ describe('contraste des jetons (WCAG AA, papier et fonds encre)', () => {
     }
   });
 
-  // --grey-4 est plus sombre que --muted mais ne remplit pas son second rôle :
-  // sur encre il passe sous le 4,5:1. C'est la raison pour laquelle --muted est
-  // #8b8880 et non #7e7b73, alors que les deux figurent dans le dessin.
-  it('--muted, et non --grey-4, est le gris qui tient le texte courant sur encre', () => {
+  // --muted est le gris du texte secondaire sur encre : c'est son second rôle,
+  // et le seul qui doive être garanti. L'assertion symétrique d'avant exigeait
+  // que --grey-4 échoue sur encre — elle justifiait #8b8880 plutôt que #7e7b73
+  // sur l'ancienne encre #11110f. L'encre est maintenant #0a0a0a, plus sombre :
+  // --grey-4 y tient 4,68:1. Ce n'est pas une régression, c'est une marge de
+  // plus ; exiger son échec reviendrait à interdire une couleur devenue
+  // lisible.
+  it('--muted tient le texte courant sur le fond encre', () => {
     expect(contrastRatio(colors.muted, colors.ink)).toBeGreaterThanOrEqual(
       thresholds.text,
     );
-    expect(contrastRatio(colors['grey-4'], colors.ink)).toBeLessThan(thresholds.text);
   });
 
   // --paper-80 est translucide : la mesure le compose sur son fond, sinon elle

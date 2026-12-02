@@ -18,35 +18,36 @@
   color-scheme: light;
 
   /* Fonds. --ink sert à la fois d'encre sur papier et de fond sombre : c'est la
-     même valeur, donc un seul jeton. L'autre fond sombre du dessin est à une
-     unité de --ink et garde pourtant sa valeur exacte. L'invitation avait le
-     sien (#0d0d0c) ; bord à bord avec la galerie (décision du 2026-10-15), leurs
-     4 unités d'écart se lisaient comme une couture, elle a donc pris celui-ci. */
-  --paper: #f0eee8;
+     même valeur, donc un seul jeton. --ink-gallery garde la valeur du dessin et
+     ne suit donc PAS --ink : les deux fonds sombres sont séparés de 7 unités
+     au lieu d'une, sans couture visible parce qu'ils ne se touchent jamais (le
+     bloc « à propos », sur papier, s'intercale entre la scène tactile et la
+     galerie). L'invitation avait son propre fond (#0d0d0c) ; bord à bord avec
+     la galerie (décision du 2026-10-15), leurs 4 unités d'écart se lisaient
+     comme une couture, elle a donc pris celui-ci. */
+  --paper: #f2f2f2;
   --paper-2: #f6f4ef; /* boîte de visualisation agrandie */
-  --ink: #11110f;
+  --ink: #0a0a0a;
   --ink-gallery: #111110; /* scène de la galerie, et l'invitation qui s'y prolonge */
 
   /* Texte sur papier, du plus sombre au plus clair (ratios sur --paper).
-     --ink (16.29:1) est le texte courant ; --ink-2 (12.59:1) le SECONDAIRE
+     --ink (17.68:1) est le texte courant ; --ink-2 (13.04:1) le SECONDAIRE
      LISIBLE : paragraphes, descriptions, légendes.
-     --grey-1 (7.49), --grey-2 (5.65) et --grey-3 (4.51) tiennent le 4,5:1.
-     --grey-4 (3.64), --grey-5 (3.62) et --muted (3.05) NE LE TIENNENT PAS :
+     --grey-1 (7.76), --grey-2 (5.85) et --grey-3 (4.67) tiennent le 4,5:1.
+     --grey-4 (3.78), --grey-5 (3.76) et --muted (3.17) NE LE TIENNENT PAS :
      le dessin les pose pourtant en texte (chapô, paragraphes, outillage), et
      chaque cas est une exemption écrite dans lib/tokens.ts, pas un seuil
      abaissé.
      --muted reste la BORDURE INTERACTIVE et le micro-libellé : il passe le 3:1
      sur papier de justesse — la marge est mince, ne pas l'éclaircir — et
-     monte à 5.34:1 sur le fond encre, où il redevient du texte courant.
-     --grey-4, plus sombre, n'a PAS ce second rôle : sur encre il tombe à
-     4.47:1, sous le seuil. */
+     monte à 5.58:1 sur le fond encre, où il redevient du texte courant. */
   --ink-2: #292925;
   --grey-1: #4e4b45; /* description de projet */
   --grey-2: #615d55; /* chapô des travaux */
   --grey-3: #706c63; /* notes du formulaire */
   --grey-4: #7e7b73; /* chapô « à propos », paragraphe « maintenant » */
   --grey-5: #807b72; /* numéro et rôle de projet */
-  --muted: #8b8880;
+  --muted: #888888;
   --grey-6: #9a978e; /* icône du cadre photo */
 
   /* Clair sur fond sombre (ratios sur le fond qui les porte). */
@@ -55,7 +56,7 @@
   --paper-warm: #f3f0ea; /* énoncé et compteur de la scène tactile */
   --nav: #efefef; /* en-tête ; sur encre quand le menu mobile est ouvert */
   --blush: #e8c6b8; /* sur-titre de l'invitation */
-  --paper-80: #f0eee8cc; /* paragraphe de l'invitation : --paper à 80 % */
+  --paper-80: #f2f2f2cc; /* paragraphe de l'invitation : --paper à 80 % */
 
   /* Filets et aplats — DÉCORATIFS. Aucun ne tient le 3:1 sur son fond (de
      1.25 à 1.89:1 sur papier), exprès : tests/contrast.test.ts le vérifie. Une

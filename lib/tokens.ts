@@ -9,9 +9,9 @@
 
 export const colors = {
   // Fonds
-  paper: '#f0eee8',
+  paper: '#f2f2f2',
   'paper-2': '#f6f4ef',
-  ink: '#11110f',
+  ink: '#0a0a0a',
   'ink-gallery': '#111110',
   // Texte sur papier, du plus sombre au plus clair
   'ink-2': '#292925',
@@ -20,7 +20,7 @@ export const colors = {
   'grey-3': '#706c63',
   'grey-4': '#7e7b73',
   'grey-5': '#807b72',
-  muted: '#8b8880',
+  muted: '#888888',
   'grey-6': '#9a978e',
   // Clair sur fond sombre
   dim: '#9d9a95',
@@ -28,7 +28,7 @@ export const colors = {
   'paper-warm': '#f3f0ea',
   nav: '#efefef',
   blush: '#e8c6b8',
-  'paper-80': '#f0eee8cc',
+  'paper-80': '#f2f2f2cc',
   // Filets et aplats
   line: '#d5d7cf',
   'line-2': '#c9c6bd',
